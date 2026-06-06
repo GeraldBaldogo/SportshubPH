@@ -1,7 +1,8 @@
-<?php
+use Illuminate\Support\Facades\URL;
 
-use App\Providers\AppServiceProvider;
-
-return [
-    AppServiceProvider::class,
-];
+public function boot(): void
+{
+    if (app()->environment('production')) {
+        URL::forceScheme('https');
+    }
+}
